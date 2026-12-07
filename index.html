@@ -5,18 +5,31 @@ h1{margin:0 0 26px;font-size:clamp(34px,11vw,56px);letter-spacing:5px;color:#ffe
 .bar{width:min(70vw,360px);height:14px;border:3px solid #fff;border-radius:9px;overflow:hidden;background:#0007}
 #f{height:100%;width:2%;background:linear-gradient(90deg,#ff3a9a,#ffe040);transition:width .2s}
 #t{margin-top:14px;font-size:13px;letter-spacing:2px;color:#ffc8e8}
+#cv{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:70px!important;gap:22px;background:radial-gradient(ellipse at 50% 40%,#3a1458,#07040e);z-index:5;text-align:center;padding:20px}
+#cv h1{margin:0}
+#cv p{margin:0;font-size:14px;letter-spacing:2px;color:#ffc8e8;max-width:300px;line-height:1.6}
+#cv a{display:inline-block;padding:16px 28px;border:3px solid #fff;border-radius:14px;background:#d02a7c;color:#fff;font-weight:bold;font-size:20px;letter-spacing:3px;text-decoration:none;box-shadow:0 6px 0 #6a0f40}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#07040e}</style></head><body>
 <div id="ld"><h1>LAZYMAN</h1><div class="bar"><div id="f"></div></div><div id="t">DOWNLOADING…</div></div>
+<div id="cv"><h1>LAZYMAN</h1><p>BEST PLAYED FULL SCREEN ON YOUR PHONE</p><a id="pl" href="#">&#9654; PLAY</a></div>
 <iframe id="g" title="LAZYMAN" allow="fullscreen; autoplay"></iframe>
 <script>
-const TOTAL=3768045,f=document.getElementById('f'),t=document.getElementById('t'),ld=document.getElementById('ld'),g=document.getElementById('g');
+const TOTAL=3771510,f=document.getElementById('f'),t=document.getElementById('t'),ld=document.getElementById('ld'),g=document.getElementById('g');
 let last=0;const set=(p,x)=>{p=Math.max(last,Math.min(1,p));last=p;f.style.width=(p*100)+'%';if(x)t.textContent=x;};
 addEventListener('message',e=>{const d=e.data;if(!d||!d.lm)return;
  if(d.lm==='progress')set(0.7+0.3*d.p,d.txt||'LOADING…');
  if(d.lm==='ready'){set(1,'READY');setTimeout(()=>{ld.style.opacity=0;setTimeout(()=>{ld.style.display='none';try{g.contentWindow.focus()}catch(_){}},450)},200);}});
+let embedded=false;try{embedded=window.top!==window}catch(_){embedded=true}
+const phone=matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<500;
+if(embedded&&phone){
+ const url=location.href.split('#')[0],a=document.getElementById('pl');a.href=url;a.target='_top';
+ a.addEventListener('click',e=>{e.preventDefault();try{window.top.location.href=url}catch(_){window.open(url,'_blank')}});
+ document.getElementById('cv').style.display='flex';ld.style.display='none';
+}else{
 (async()=>{try{
  const r=await fetch('game.html'),len=+r.headers.get('content-length')||0,tot=TOTAL||len,rd=r.body.getReader(),parts=[];let n=0;
  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;set(0.7*Math.min(0.99,n/tot),'DOWNLOADING… '+Math.round(Math.min(0.99,n/tot)*100)+'%');}
  set(0.7,'STARTING…');g.src=URL.createObjectURL(new Blob(parts,{type:'text/html'}));
 }catch(e){t.textContent='LOAD ERROR — please reload';g.src='game.html';}})();
+}
 </script></body></html>
