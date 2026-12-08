@@ -14,7 +14,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#07040e
 <div id="cv"><h1>LAZYMAN</h1><p>BEST PLAYED FULL SCREEN ON YOUR PHONE</p><a id="pl" href="#">&#9654; PLAY</a></div>
 <iframe id="g" title="LAZYMAN" allow="fullscreen; autoplay"></iframe>
 <script>
-const TOTAL=3889635,f=document.getElementById('f'),t=document.getElementById('t'),ld=document.getElementById('ld'),g=document.getElementById('g');
+const TOTAL=3889835,f=document.getElementById('f'),t=document.getElementById('t'),ld=document.getElementById('ld'),g=document.getElementById('g');
 let last=0;const set=(p,x)=>{p=Math.max(last,Math.min(1,p));last=p;f.style.width=(p*100)+'%';if(x)t.textContent=x;};
 addEventListener('message',e=>{const d=e.data;if(!d||!d.lm)return;
  if(d.lm==='progress')set(0.7+0.3*d.p,d.txt||'LOADING…');
