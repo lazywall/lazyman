@@ -14,7 +14,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#07040e
 <div id="cv"><h1>LAZYMAN</h1><p>BEST PLAYED FULL SCREEN ON YOUR PHONE</p><a id="pl" href="#">&#9654; PLAY</a></div>
 <iframe id="g" title="LAZYMAN" allow="fullscreen; autoplay"></iframe>
 <script>
-const TOTAL=3771500,f=document.getElementById('f'),t=document.getElementById('t'),ld=document.getElementById('ld'),g=document.getElementById('g');
+const TOTAL=3889635,f=document.getElementById('f'),t=document.getElementById('t'),ld=document.getElementById('ld'),g=document.getElementById('g');
 let last=0;const set=(p,x)=>{p=Math.max(last,Math.min(1,p));last=p;f.style.width=(p*100)+'%';if(x)t.textContent=x;};
 addEventListener('message',e=>{const d=e.data;if(!d||!d.lm)return;
  if(d.lm==='progress')set(0.7+0.3*d.p,d.txt||'LOADING…');
@@ -22,14 +22,14 @@ addEventListener('message',e=>{const d=e.data;if(!d||!d.lm)return;
 let embedded=false;try{embedded=window.top!==window}catch(_){embedded=true}
 const phone=matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<500;
 if(embedded&&phone){
- const url=location.href.split('#')[0],a=document.getElementById('pl');a.href=url;a.target='_top';
+ const url=location.href,a=document.getElementById('pl');a.href=url;a.target='_top';
  a.addEventListener('click',e=>{e.preventDefault();try{window.top.location.href=url}catch(_){window.open(url,'_blank')}});
  document.getElementById('cv').style.display='flex';ld.style.display='none';
 }else{
 (async()=>{try{
  const r=await fetch('game.html'),len=+r.headers.get('content-length')||0,tot=TOTAL||len,rd=r.body.getReader(),parts=[];let n=0;
  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;set(0.7*Math.min(0.99,n/tot),'DOWNLOADING… '+Math.round(Math.min(0.99,n/tot)*100)+'%');}
- set(0.7,'STARTING…');g.src=URL.createObjectURL(new Blob(parts,{type:'text/html'}));
+ set(0.7,'STARTING…');{const mm=/lvl=(\d+)/.exec(location.hash+location.search);g.src=URL.createObjectURL(new Blob(parts,{type:'text/html'}))+(mm?'#lvl='+mm[1]:'');}
 }catch(e){t.textContent='LOAD ERROR — please reload';g.src='game.html';}})();
 }
 </script></body></html>
