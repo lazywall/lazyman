@@ -9,7 +9,9 @@ h1{margin:0 0 26px;font-size:clamp(34px,11vw,56px);letter-spacing:5px;color:#ffe
 #cv h1{margin:0}
 #cv p{margin:0;font-size:14px;letter-spacing:2px;color:#ffc8e8;max-width:300px;line-height:1.6}
 #cv a{display:inline-block;padding:16px 28px;border:3px solid #fff;border-radius:14px;background:#d02a7c;color:#fff;font-weight:bold;font-size:20px;letter-spacing:3px;text-decoration:none;box-shadow:0 6px 0 #6a0f40}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#07040e}</style></head><body>
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#07040e}</style><script data-goatcounter="https://lazywall.goatcounter.com/count" data-goatcounter-settings='{"allow_frame":true}'
+        async src="//gc.zgo.at/count.js"></script>
+</head><body>
 <div id="ld"><h1>LAZYMAN</h1><div class="bar"><div id="f"></div></div><div id="t">DOWNLOADING…</div></div>
 <div id="cv"><h1>LAZYMAN</h1><p>BEST PLAYED FULL SCREEN ON YOUR PHONE</p><a id="pl" href="#">&#9654; PLAY</a></div>
 <iframe id="g" title="LAZYMAN" allow="fullscreen; autoplay"></iframe>
@@ -19,11 +21,20 @@ let last=0;const set=(p,x)=>{p=Math.max(last,Math.min(1,p));last=p;f.style.width
 addEventListener('message',e=>{const d=e.data;if(!d||!d.lm)return;
  if(d.lm==='progress')set(0.7+0.3*d.p,d.txt||'LOADING…');
  if(d.lm==='ready'){set(1,'READY');setTimeout(()=>{ld.style.opacity=0;setTimeout(()=>{ld.style.display='none';try{g.contentWindow.focus()}catch(_){}},450)},200);}});
+
+/* ---- anonymous play stats (GoatCounter, no cookies) ---- */
+const gc=(path,title)=>{let n=0;const go=()=>{try{const z=window.goatcounter;if(z&&z.count)z.count({path:path,title:title||path,event:true});else if(n++<20)setTimeout(go,500);}catch(_){}};go();};
+{const pad=n=>String(n).padStart(2,'0');let pS=null,pK='',seen={};
+ setInterval(()=>{try{const P=g.contentWindow&&g.contentWindow.__PL,G=P&&P.G;if(!G||!G.state)return;
+  const m=G.mode==='free'?'free':'story',l=pad((G.lvl|0)+1),k=m+'/'+l;
+  if(G.state==='play'&&!seen[k]){seen[k]=1;if(!seen['s'+m]){seen['s'+m]=1;gc('start/'+m,'Game started ('+m+')');}gc('level/'+k,'Level '+l+' reached ('+m+')');}
+  if(G.state!==pS||k!==pK){if(G.state==='clear')gc('clear/'+k,'Level '+l+' cleared ('+m+')');if(G.state==='over')gc('over/'+k,'Game over at level '+l+' ('+m+')');pS=G.state;pK=k;}
+ }catch(_){}},1000);}
 let embedded=false;try{embedded=window.top!==window}catch(_){embedded=true}
 const phone=matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<500;
 if(embedded&&phone){
  const url=location.href,a=document.getElementById('pl');a.href=url;a.target='_top';
- a.addEventListener('click',e=>{e.preventDefault();try{window.top.location.href=url}catch(_){window.open(url,'_blank')}});
+ a.addEventListener('click',e=>{e.preventDefault();gc('phone/open-fullscreen','Phone: opened full screen');try{window.top.location.href=url}catch(_){window.open(url,'_blank')}});
  document.getElementById('cv').style.display='flex';ld.style.display='none';
 }else{
 (async()=>{try{
